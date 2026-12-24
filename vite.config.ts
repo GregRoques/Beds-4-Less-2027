@@ -14,7 +14,7 @@ export default defineConfig({
   },
   server: {
     port: 3000,
-    proxy: { "/personaldata": backend, "/facebook-feed": backend },
+    proxy: { "/personaldata": backend },
   },
   // Apache serves the site from backend/build.
   build: { outDir: "backend/build", emptyOutDir: true },

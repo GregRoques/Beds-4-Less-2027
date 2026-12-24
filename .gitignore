@@ -16,7 +16,6 @@
 /build
 /backend/build
 /backend/dist
-/backend/data
 
 # misc
 .DS_Store

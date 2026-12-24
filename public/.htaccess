@@ -1,6 +1,5 @@
 Options -Indexes
 DirectorySlash Off
-ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -18,6 +17,13 @@ RewriteRule ^ /%1 [R=301,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^([a-z0-9-]+)$ /$1.html [L]
+
+# Any other address goes to the homepage. Missing files still return 404,
+# and .well-known is left alone because Certbot uses it to renew the certificate.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !^/(assets|\.well-known)/
+RewriteCond %{REQUEST_URI} !\.(js|css|map|json|xml|txt|ico|png|jpe?g|webp|svg|woff2?)$ [NC]
+RewriteRule ^.+$ / [R=302,L]
 </IfModule>
 
 <IfModule mod_headers.c>

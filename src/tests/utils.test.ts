@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ALL_ROUTES, findRouteMeta, NOT_FOUND } from "../config/routes";
+import { ALL_ROUTES, findRouteMeta, ROUTES } from "../config/routes";
 import { formatPhone } from "../utils/formatPhone";
 import { pickRandom } from "../utils/pickRandom";
 import { getStoreStatus } from "../utils/storeHours";
@@ -28,6 +28,6 @@ it("picks across the whole list", () => {
 
 it("finds page metadata, ignoring a trailing slash", () => {
   expect(findRouteMeta("/about/").path).toBe("/about");
-  expect(findRouteMeta("/nope")).toBe(NOT_FOUND);
+  expect(findRouteMeta("/nope")).toBe(ROUTES.home);
   expect(new Set(ALL_ROUTES.map((route) => route.title)).size).toBe(ALL_ROUTES.length);
 });

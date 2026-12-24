@@ -54,14 +54,6 @@ export const ROUTES = {
   },
 } as const satisfies Record<string, RouteMeta>;
 
-export const NOT_FOUND: RouteMeta = {
-  path: "/404",
-  title: "Page Not Found | Beds 4 Less",
-  description: "This page could not be found.",
-  image: "/socialLink.png",
-  noindex: true,
-};
-
 export const ALL_ROUTES: readonly RouteMeta[] = Object.values(ROUTES);
 
 export const NAV_ITEMS = [
@@ -74,7 +66,8 @@ export const NAV_ITEMS = [
 
 const normalize = (pathname: string): string => pathname.replace(/\/+$/, "") || "/";
 
+/** Unknown addresses redirect to the homepage, so they use its details. */
 export const findRouteMeta = (pathname: string): RouteMeta =>
-  ALL_ROUTES.find((route) => route.path === normalize(pathname)) ?? NOT_FOUND;
+  ALL_ROUTES.find((route) => route.path === normalize(pathname)) ?? ROUTES.home;
 
 export const absoluteUrl = (path: string): string => `${BUSINESS.url}${path}`;

@@ -1,5 +1,5 @@
 ============================================ config file
-# Both <Location> blocks are also needed in the HTTPS (*:443) site that Certbot created.
+# The <Location> block is also needed in the HTTPS (*:443) site that Certbot created.
 <VirtualHost *:80>
     DocumentRoot /var/www/BFL/backend/build
     ServerName nolabeds.com
@@ -14,11 +14,6 @@
         ProxyPreserveHost On
         ProxyPass http://localhost:2000/personaldata/
         ProxyPassReverse http://localhost:2000/personaldata/
-    </Location>
-    <Location "/facebook-feed">
-        ProxyPreserveHost On
-        ProxyPass http://localhost:2000/facebook-feed
-        ProxyPassReverse http://localhost:2000/facebook-feed
     </Location>
     # below added by certbot
     RewriteEngine on

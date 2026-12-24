@@ -38,12 +38,10 @@ b4l/
 │   └── utils/
 ├── backend/
 │   ├── src/
-│   │   ├── facebook/    # Daily feed refresh and token renewal
-│   │   ├── routes/      # Contact form and Facebook feed endpoints
+│   │   ├── routes/      # Contact form endpoint
 │   │   └── index.ts     # Entry point
 │   ├── build/           # Built website (generated)
-│   ├── dist/            # Compiled server (generated)
-│   └── data/            # Saved Facebook token and posts (generated, private)
+│   └── dist/            # Compiled server (generated)
 ├── docs/                # README images
 └── reference/           # Apache config and old images
 ```
@@ -65,7 +63,7 @@ b4l/
 | `/about`   | Our Products     | Product information                          |
 | `/shop`    | Shopping Guide   | Mattress shopping tips                       |
 | `/sos`     | Science of Sleep | Sleep facts and advice                       |
-| `/contact` | Contact          | Contact form, hours, map, Facebook posts     |
+| `/contact` | Contact          | Contact form, hours, map                     |
 | `/review`  | Review           | Unlinked page for customers to leave reviews |
 
 ### Backend API
@@ -73,7 +71,6 @@ b4l/
 | Method | Endpoint         | Description                                                        |
 | ------ | ---------------- | ------------------------------------------------------------------ |
 | POST   | `/personaldata`  | Emails a contact form message                                      |
-| GET    | `/facebook-feed` | Saved Facebook posts as JSON, or `204` when there is nothing to show |
 | GET    | `/health`        | Health check                                                       |
 
 ## Getting Started
@@ -124,12 +121,6 @@ Git ignores this file, so the ID stays out of the repository. It is still visibl
 | `GMAIL_USER`         | Gmail address that sends email                           |
 | `GMAIL_APP_PASSWORD` | Gmail App Password                                       |
 | `EMAIL_TO`           | Receives contact form messages                           |
-| `ALERT_EMAIL`        | Receives token alerts (default `greg@gregroques.com`)    |
-| `META_APP_ID`        | Meta app ID                                              |
-| `META_APP_SECRET`    | Meta app secret                                          |
-| `META_PAGE_ID`       | Facebook Page ID                                         |
-| `META_ACCESS_TOKEN`  | System user access token                                 |
-| `META_GRAPH_VERSION` | Graph API version (default `v27.0`)                      |
 
 ### Gmail App Password
 
@@ -137,38 +128,14 @@ Git ignores this file, so the ID stays out of the repository. It is still visibl
 2. Create a password at https://myaccount.google.com/apppasswords.
 3. Use that 16-character password, not the normal Gmail password.
 
-## Facebook Feed
-
-The feed is off, and the widget hidden, until all four required `META_` values are set.
-
-### Setup
-
-Meta changes its menus often, so names may differ slightly.
-
-1. Create a developer account at https://developers.facebook.com and create a Business app.
-2. In Meta Business settings, make sure the business portfolio owns both the Beds 4 Less Page and the app.
-3. Add a system user, and assign it the Page and the app.
-4. Generate a token for that system user and app, with a **60-day** expiry and these permissions: `pages_show_list`, `pages_read_engagement`, `pages_read_user_content`.
-5. Add the app ID, app secret, Page ID and token to `backend/.env`, then restart the backend.
-
-### How it works
-
-- The server calls Meta at most once a day and saves the result in `backend/data`. Visitors only ever get the saved copy.
-- It checks the token's real expiry date daily and renews it when fewer than 30 days remain.
-- If renewal fails or the token is invalid, it emails `ALERT_EMAIL` with the error and tries again the next day. A token that is still valid stays in use.
-- Posts are hidden if they have not been refreshed for 7 days, because Facebook's image links expire.
-- To replace a token, update `META_ACCESS_TOKEN` and restart the backend.
-
-`backend/data` holds a live token. Keep it private, and make sure the server process can write to it.
-
 ## Deployment
 
 Build on your own computer and upload the result, so the server never has to build anything.
 
 1. Run `npm run build` in the project root, then again in `backend/`.
-2. Upload `backend/build`, `backend/dist`, `backend/package.json` and `backend/package-lock.json` to `/var/www/BFL/backend`. Keep the server's own `.env` and `data/`.
+2. Upload `backend/build`, `backend/dist`, `backend/package.json` and `backend/package-lock.json` to `/var/www/BFL/backend`. Keep the server's own `.env`.
 3. On the server (Node.js 22+), run `npm ci --omit=dev` in `/var/www/BFL/backend`.
-4. Run `dist/index.js` with the process manager, using `backend/` as its working directory so that `.env` is found.
-5. First time only: add the `/facebook-feed` proxy block from `reference/htaccess and config files.txt` to the Apache site, including the HTTPS one Certbot created. Enable the modules `rewrite`, `headers`, `deflate`, `proxy` and `proxy_http`, then reload Apache.
+4. First time only: install `reference/b4l-backend.service` with systemd, which runs the backend and restarts it after a crash or reboot. For later updates, run `sudo systemctl restart b4l-backend`.
+5. First time only: make sure the HTTPS Apache site has the `/personaldata` block from `reference/htaccess and config files.txt`. Enable the modules `rewrite`, `headers`, `deflate`, `proxy` and `proxy_http`, then reload Apache.
 
-The build copies `public/.htaccess` into `backend/build`. It handles clean URLs, the 404 page, caching and compression.
+The build copies `public/.htaccess` into `backend/build`. It handles clean URLs, redirecting unknown addresses to the homepage, caching and compression.

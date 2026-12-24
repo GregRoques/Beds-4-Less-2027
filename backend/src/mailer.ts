@@ -9,11 +9,9 @@ const transporter = nodemailer.createTransport({
 export interface Email {
   to: string | undefined;
   subject: string;
-  html?: string;
-  text?: string;
+  html: string;
 }
 
-/** The one place email is sent from: contact form messages and system alerts. */
 export const sendEmail = async (email: Email): Promise<void> => {
   await transporter.sendMail({ from: config.gmailUser, ...email });
 };

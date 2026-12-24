@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { Route, Routes } from "react-router";
+import { Navigate, Route, Routes } from "react-router";
 import { Layout } from "./components/Layout";
 import { ROUTES } from "./config/routes";
 
@@ -9,7 +9,6 @@ const ShoppingGuidePage = lazy(() => import("./pages/ShoppingGuidePage"));
 const ScienceOfSleepPage = lazy(() => import("./pages/ScienceOfSleepPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 const ReviewPage = lazy(() => import("./pages/ReviewPage"));
-const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 export const App = () => (
   <Routes>
@@ -20,7 +19,7 @@ export const App = () => (
       <Route path={ROUTES.sleep.path} element={<ScienceOfSleepPage />} />
       <Route path={ROUTES.contact.path} element={<ContactPage />} />
       <Route path={ROUTES.review.path} element={<ReviewPage />} />
-      <Route path="*" element={<NotFoundPage />} />
+      <Route path="*" element={<Navigate to={ROUTES.home.path} replace />} />
     </Route>
   </Routes>
 );

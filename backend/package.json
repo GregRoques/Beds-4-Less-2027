@@ -6,8 +6,8 @@
   "scripts": {
     "start": "node dist/index.js",
     "dev": "tsx watch src/index.ts",
-    "build": "tsc",
-    "test": "node --import tsx --test src/facebook/service.test.ts"
+    "build": "rm -rf dist && tsc",
+    "test": "node --import tsx --test src/app.test.ts"
   },
   "keywords": [],
   "author": "",

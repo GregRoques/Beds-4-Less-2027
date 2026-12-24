@@ -4,16 +4,14 @@ import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
 import morgan from "morgan";
 import { config } from "./config.js";
-import type { FacebookFeed } from "./facebook/types.js";
 import { contactRouter } from "./routes/contact.js";
-import { facebookFeedRouter } from "./routes/facebookFeed.js";
 
 const handleError: ErrorRequestHandler = (error, _req, res, _next) => {
   console.error("Unhandled error:", error instanceof Error ? error.message : error);
   res.status(500).json({ error: "Internal server error." });
 };
 
-export const createApp = (getFeed: () => Promise<FacebookFeed | null>) => {
+export const createApp = () => {
   const app = express();
   // Apache runs on this machine. Without this, every visitor shares one rate limit.
   app.set("trust proxy", "loopback");
@@ -32,7 +30,6 @@ export const createApp = (getFeed: () => Promise<FacebookFeed | null>) => {
     }),
   );
   app.use("/personaldata", contactRouter);
-  app.use("/facebook-feed", facebookFeedRouter(getFeed));
   app.get("/health", (_req, res) => {
     res.json({ status: "ok" });
   });
