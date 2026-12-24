@@ -1,0 +1,25 @@
+@layer theme, bootstrap, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(tw);
+
+@theme {
+  --color-brand: #b4563a;
+  --color-bronze: #8a6540;
+  --color-blush: #f8f0eb;
+  --color-sand: #e6dcd2;
+  --color-open: #1f7a4d;
+}
+
+/* Latin subsets only, so the browser never considers other files. */
+@font-face {
+  font-family: "Playfair Display Variable";
+  src: url("@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto Variable";
+  src: url("@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Beds 4 Less - Quality Mattresses at Discount Prices",
+  "short_name": "Beds 4 Less",
+  "description": "Shop top-quality mattresses and bedding at up to 80% off retail prices. Family-owned mattress store serving New Orleans, Kenner, and Metairie.",
+  "icons": [
+    {
+      "src": "iconLogo.png",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "iconLogo.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "iconLogo.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#f8f0eb",
+  "background_color": "#faf8f4",
+  "categories": [
+    "shopping",
+    "lifestyle"
+  ],
+  "lang": "en-US",
+  "dir": "ltr",
+  "prefer_related_applications": false
+}

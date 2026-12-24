@@ -1,0 +1,19 @@
+import { StrictMode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router";
+import { App } from "./App";
+import "./styles/bootstrap.scss";
+import "./styles/main.css";
+
+const root = document.getElementById("root");
+if (!root) throw new Error("Missing #root element");
+
+const app = (
+  <StrictMode>
+    <BrowserRouter><App /></BrowserRouter>
+  </StrictMode>
+);
+
+// Built pages arrive pre-rendered; the dev server sends an empty root.
+if (root.firstElementChild) hydrateRoot(root, app);
+else createRoot(root).render(app);

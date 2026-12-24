@@ -1,0 +1,32 @@
+============================================ config file
+# Both <Location> blocks are also needed in the HTTPS (*:443) site that Certbot created.
+<VirtualHost *:80>
+    DocumentRoot /var/www/BFL/backend/build
+    ServerName nolabeds.com
+    ServerAlias www.nolabeds.com
+    <Directory "/var/www/BFL/backend/build">
+        allow from all
+        AllowOverride All
+        Order allow,deny
+        Options -Indexes
+    </Directory>
+    <Location "/personaldata">
+        ProxyPreserveHost On
+        ProxyPass http://localhost:2000/personaldata/
+        ProxyPassReverse http://localhost:2000/personaldata/
+    </Location>
+    <Location "/facebook-feed">
+        ProxyPreserveHost On
+        ProxyPass http://localhost:2000/facebook-feed
+        ProxyPassReverse http://localhost:2000/facebook-feed
+    </Location>
+    # below added by certbot
+    RewriteEngine on
+    RewriteCond %{SERVER_NAME} =www.nolabeds.com [OR]
+    RewriteCond %{SERVER_NAME} =nolabeds.com
+    RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
+</VirtualHost>
+
+============================================  htcAccess file
+
+The live rules are in public/.htaccess. The build copies them into backend/build.
