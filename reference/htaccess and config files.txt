@@ -1,10 +1,10 @@
 ============================================ config file
 # The <Location> block is also needed in the HTTPS (*:443) site that Certbot created.
 <VirtualHost *:80>
-    DocumentRoot /var/www/BFL/backend/build
+    DocumentRoot /var/www/backend/build
     ServerName nolabeds.com
     ServerAlias www.nolabeds.com
-    <Directory "/var/www/BFL/backend/build">
+    <Directory "/var/www/backend/build">
         allow from all
         AllowOverride All
         Order allow,deny

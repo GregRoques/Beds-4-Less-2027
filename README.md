@@ -2,12 +2,6 @@
 
 > Company website for [nolabeds.com](https://www.nolabeds.com) — a family-owned mattress retailer serving New Orleans, Kenner, Metairie, and Jefferson Parish.
 
-## Preview of the previous design
-
-[![desktop and mobile video](/docs/readMe/1.png)](https://youtu.be/lECg73mmMkA)
-
-![review page](/docs/readMe/review.jpg)
-
 ## Tech Stack
 
 | Layer     | Technologies                                                        |
@@ -133,9 +127,17 @@ Git ignores this file, so the ID stays out of the repository. It is still visibl
 Build on your own computer and upload the result, so the server never has to build anything.
 
 1. Run `npm run build` in the project root, then again in `backend/`.
-2. Upload `backend/build`, `backend/dist`, `backend/package.json` and `backend/package-lock.json` to `/var/www/BFL/backend`. Keep the server's own `.env`.
-3. On the server (Node.js 22+), run `npm ci --omit=dev` in `/var/www/BFL/backend`.
-4. First time only: install `reference/b4l-backend.service` with systemd, which runs the backend and restarts it after a crash or reboot. For later updates, run `sudo systemctl restart b4l-backend`.
-5. First time only: make sure the HTTPS Apache site has the `/personaldata` block from `reference/htaccess and config files.txt`. Enable the modules `rewrite`, `headers`, `deflate`, `proxy` and `proxy_http`, then reload Apache.
+2. Upload `backend/build`, `backend/dist`, `backend/package.json` and `backend/package-lock.json` to `/var/www/backend`. Keep the server's own `.env`, with `CORS_ORIGIN=https://www.nolabeds.com`.
+3. On the server, run these commands. Node.js 22 is in `/opt/node22`; the system `node` is version 18. The `chmod` lets Apache read every uploaded file.
+
+   ```bash
+   cd /var/www/backend
+   chmod -R u=rwX,go=rX build
+   PATH=/opt/node22/bin:$PATH npm ci --omit=dev
+   sudo systemctl restart b4l-backend
+   ```
+
+4. New server only: install Node.js 22 in `/opt/node22`, then install `reference/b4l-backend.service` with systemd, which runs the backend and restarts it after a crash or reboot.
+5. New server only: make sure the HTTPS Apache site has the `/personaldata` block from `reference/htaccess and config files.txt`. Enable the modules `rewrite`, `headers`, `deflate`, `proxy` and `proxy_http`, then reload Apache.
 
 The build copies `public/.htaccess` into `backend/build`. It handles clean URLs, redirecting unknown addresses to the homepage, caching and compression.

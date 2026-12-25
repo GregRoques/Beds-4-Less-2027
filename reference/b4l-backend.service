@@ -6,8 +6,8 @@ Wants=network-online.target
 
 [Service]
 User=ubuntu
-WorkingDirectory=/var/www/BFL/backend
-ExecStart=/usr/bin/node dist/index.js
+WorkingDirectory=/var/www/backend
+ExecStart=/opt/node22/bin/node dist/index.js
 Environment=NODE_ENV=production
 Restart=always
 RestartSec=5
